@@ -26,23 +26,34 @@ It allows users to explore the menu, book a table, give feedback, and enjoy a sm
 
 ## ⚙️ Installation  
 
-1. Clone the repository  
-Navigate to the project folder
+# Clone the repository
+git clone https://github.com/pawan-ingle/Restaurant-App.git
+
+# Navigate to the project folder
 cd Restaurant-App
-Create and activate a virtual environment
+
+# Create a virtual environment
 python -m venv env
-env\Scripts\activate   # On Windows
-source env/bin/activate  # On Mac/Linux
-Install dependencies
+
+# Activate the virtual environment (Windows)
+env\Scripts\activate
+
+# Activate the virtual environment (Mac/Linux)
+source env/bin/activate
+
+# Install dependencies
 pip install -r requirements.txt
-Run migrations
+
+# Run migrations
 python manage.py makemigrations
 python manage.py migrate
-Start the server
+
+# Start the server
 python manage.py runserver
-Open in browser
+
+# Open in browser
 http://127.0.0.1:8000/
-📷 Screenshots
+
 
 
 
