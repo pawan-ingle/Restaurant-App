@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}About | Slice & Bite{% endblock title %}
+{% block class %}class="sub_page"{% endblock class %}
+
+{% block about_status %}active{% endblock about_status %}
+
+{% block main %}
+<!-- about section -->
+<section class="about_section layout_padding">
+  <div class="container">
+    <div class="row align-items-center">
+      
+      <!-- Image -->
+      <div class="col-md-6">
+        <div class="img-box">
+          <img src="{% static 'images/about-img.png' %}" alt="About Slice & Bite" class="img-fluid rounded shadow">
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div class="col-md-6">
+        <div class="detail-box">
+          <div class="heading_container">
+            <h2>About Slice & Bite</h2>
+          </div>
+          <p>
+            At <b>Slice & Bite</b>, we bring you the perfect blend of taste, freshness, 
+            and quality in every bite. Located in the heart of Pune, we specialize 
+            in serving mouthwatering fast food — from cheesy pizzas and juicy burgers 
+            to crispy fries and creamy pastas.
+          </p>
+          <p>
+            Whether you’re hanging out with friends, having a family meal, or just 
+            craving a quick snack, Slice & Bite is the place to be. We believe in 
+            delivering food that not only satisfies your hunger but also creates 
+            delightful memories.
+          </p>
+          <a href="{% url 'menu' %}" class="btn1 mt-3">
+            Explore Menu
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- end about section -->
+{% endblock main %}

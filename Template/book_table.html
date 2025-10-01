@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Book Table | Slice & Bite{% endblock title %}
+{% block class %}class="sub_page"{% endblock class %}
+
+{% block book_table_status %}active{% endblock book_table_status %}
+
+{% block main %}
+<!-- book section -->
+<section class="book_section layout_padding" 
+         style="background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('{% static 'images/book_table.jpg' %}') center/cover no-repeat; 
+                padding: 100px 0;">
+  <div class="container">
+     <!-- Heading -->
+        <div class="heading_container mb-4">
+          <h2 class="text-warning display-5 fw-bold">🍽️ Book A Table</h2>
+          <p class="text-light fs-5">Reserve your perfect dining experience with us.</p>
+        </div>
+
+    <!-- Centered Form -->
+    <div class="row justify-content-center">
+      <div class="col-md-8 col-lg-6">
+        <div class="p-5 rounded-4 shadow-lg" 
+             style="background: rgba(75, 72, 72, 0.85); border: 3px solid #747063ff;">
+
+          <form action="{% url "book_table" %}" method="POST">
+            {% csrf_token %}
+
+            <!-- Name -->
+            <div class="mb-3">
+              <input type="text" name="user_name" 
+                     class="form-control form-control-lg rounded-pill border-0 shadow-sm" 
+                     placeholder="Your Name" required>
+            </div>
+            
+
+            <!-- Phone -->
+            <div class="mb-3">
+              <input type="text" name="phone_number" 
+                     class="form-control form-control-lg rounded-pill border-0 shadow-sm" 
+                     placeholder="Phone Number" required>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <input type="email" name="user_email" 
+                     class="form-control form-control-lg rounded-pill border-0 shadow-sm" 
+                     placeholder="Your Email" required>
+            </div>
+
+            <!-- Persons -->
+            <div class="mb-3">
+              <input type="number" name="total_person" min="1" max="20" 
+                     class="form-control form-control-lg rounded-pill border-0 shadow-sm" 
+                     placeholder="Number of Persons" required>
+            </div>
+
+            <!-- Date -->
+            <div class="mb-4">
+              <input type="date" name="booking_date" 
+                     class="form-control form-control-lg rounded-pill border-0 shadow-sm" required>
+            </div>
+
+            <!-- Button -->
+            <div class="text-center">
+              <button type="submit" 
+                      class="btn btn-warning btn-lg px-5 rounded-pill shadow">
+                Reserve Now
+              </button>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- end book section -->
+{% endblock main %}
